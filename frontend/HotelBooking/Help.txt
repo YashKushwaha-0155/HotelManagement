@@ -1,0 +1,85 @@
+Why SCSS is Used?
+What is Reactive Form?
+what is CORS configuration?
+
+
+
+ng new my-angular-app
+cd my-angular-app
+ng serve
+
+
+ng generate component registration
+write html + css file.
+
+
+app.component.html-> <app-registration></app-registration>
+
+
+same for login component
+
+
+
+now routing: in app-routing.module.ts
+
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { LoginComponent } from './login/login.component';
+import { RegistrationComponent } from './registration/registration.component';
+
+const routes: Routes = [
+  { path: 'login', component: LoginComponent },
+  { path: 'registration', component: RegistrationComponent },
+  { path: '', redirectTo: 'login', pathMatch: 'full' }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+
+
+now in app component.html
+<a routerLink="/login">Login</a> |
+<a routerLink="/registration">Register</a>
+<router-outlet></router-outlet>
+
+Component → Service → Backend API (Spring Boot)
+ng generate service services/user
+
+
+++FOR BACKEND++
+entity
+Repository
+service
+controller
+update application properties db url etc..
+
+
+
+
+Flow in Your Project
+
+
+Angular Form
+      ↓
+Spring Boot Controller
+      ↓
+UserService
+      ↓
+UserRepository
+      ↓
+Database
+
+
+
+
+Angular Form (4200)
+        ↓
+HTTP Request
+        ↓
+Spring Boot API (8080)
+        ↓
+Database
